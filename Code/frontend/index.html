@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Medicine Storage Guardian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9673;</span>
+      <div class="brand-text">
+        <h1>Medicine Storage Guardian</h1>
+        <p class="brand-sub">Real-Time Medicine Storage Monitoring</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <label class="medicine-picker">
+        <span class="field-label">Watching</span>
+        <select id="medicine-select" aria-label="Select medicine profile"></select>
+      </label>
+      <button class="sound-toggle" id="sound-toggle" type="button" data-enabled="false" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">&#128264;</span>
+        <span class="sound-label">Enable sound</span>
+      </button>
+
+      <div class="conn-status" id="conn-status" data-state="connecting">
+        <span class="conn-dot" aria-hidden="true"></span>
+        <span class="conn-label">Connecting&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="alert-banner" id="alert-banner" hidden>
+    <span class="alert-icon" aria-hidden="true">&#9888;</span>
+    <span id="alert-text">Out of range</span>
+    <button class="silence-btn" id="silence-btn" type="button">Silence</button>
+  </div>
+
+  <main class="dashboard">
+
+    <section class="gauges">
+      <div class="gauge-card" id="gauge-temp-card">
+        <div class="gauge-card-head">
+          <h2>Temperature</h2>
+          <span class="badge" id="temp-badge">Normal</span>
+        </div>
+        <div class="gauge-mount" id="gauge-temp"></div>
+        <p class="gauge-range" id="temp-range-label">Safe range: &mdash;</p>
+      </div>
+
+      <div class="gauge-card" id="gauge-humidity-card">
+        <div class="gauge-card-head">
+          <h2>Humidity</h2>
+          <span class="badge" id="humidity-badge">Normal</span>
+        </div>
+        <div class="gauge-mount" id="gauge-humidity"></div>
+        <p class="gauge-range" id="humidity-range-label">Safe range: &mdash;</p>
+      </div>
+    </section>
+
+    <section class="trend-panel">
+      <div class="panel-head">
+        <h2>Live trend</h2>
+        <span class="panel-sub" id="source-label">Source: DHT22 Sensor</span>
+      </div>
+      <canvas id="trend-canvas" height="180"></canvas>
+      <div class="legend">
+        <span class="legend-item"><i class="swatch swatch-temp"></i>Temperature (&deg;C)</span>
+        <span class="legend-item"><i class="swatch swatch-humidity"></i>Humidity (%RH)</span>
+      </div>
+    </section>
+
+    <section class="settings-panel">
+      <div class="panel-head">
+        <h2>Medicine profiles</h2>
+        <button class="btn btn-ghost" id="toggle-form-btn" type="button">+ Add profile</button>
+      </div>
+
+      <form id="medicine-form" class="medicine-form" hidden>
+        <div class="form-row">
+          <label>Name<input type="text" id="f-name" required placeholder="e.g. Amoxicillin syrup" /></label>
+        </div>
+        <div class="form-row form-row-split">
+          <label>Min temp (&deg;C)<input type="number" step="0.1" id="f-temp-min" required /></label>
+          <label>Max temp (&deg;C)<input type="number" step="0.1" id="f-temp-max" required /></label>
+        </div>
+        <div class="form-row form-row-split">
+          <label>Min humidity (%)<input type="number" step="0.1" id="f-humidity-min" required /></label>
+          <label>Max humidity (%)<input type="number" step="0.1" id="f-humidity-max" required /></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save profile</button>
+          <button type="button" class="btn btn-ghost" id="cancel-form-btn">Cancel</button>
+        </div>
+        <p class="form-error" id="form-error" hidden></p>
+      </form>
+
+      <ul class="medicine-list" id="medicine-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
